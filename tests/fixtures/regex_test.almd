@@ -2,8 +2,8 @@ import regex
 
 effect fn main() -> Result[Unit, String] = {
   assert(regex.is_match(regex.new(r"\d+"), "abc123"))
-  assert(regex.full_match(regex.new(r"\d+"), "123"))
-  assert(not regex.full_match(regex.new(r"\d+"), "abc123"))
+  assert(regex.is_full_match(regex.new(r"\d+"), "123"))
+  assert(not regex.is_full_match(regex.new(r"\d+"), "abc123"))
   assert_eq(regex.find(regex.new(r"\d+"), "abc123def"), some("123"))
   assert_eq(regex.find_all(regex.new(r"\d+"), "a1b22c333"), ["1", "22", "333"])
   assert_eq(regex.replace(regex.new(r"\d"), "a1b2c3", "X"), "aXbXcX")
