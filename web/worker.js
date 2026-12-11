@@ -27,6 +27,7 @@ import {
   PreopenDirectory,
   ConsoleStdout,
 } from 'https://esm.sh/@bjorn3/browser_wasi_shim@0.4.2';
+import { dropUnusedLocals } from './locals.js';
 
 // The deploy stamps every script URL with its commit (`?v=…`, see deploy.yml);
 // carry the stamp to the wasm, which a relative URL would otherwise drop.
@@ -62,11 +63,19 @@ async function runWasm(id, wasmBytes, files) {
     new PreopenDirectory('.', dataFileEntries(files)),
   ];
   const wasi = new WASI([], [], fds);
-  const module = await WebAssembly.compile(wasmBytes);
+  const module = await WebAssembly.compile(dropUnusedLocals(wasmBytes));
   const instance = await WebAssembly.instantiate(module, {
     wasi_snapshot_preview1: wasi.wasiImport,
   });
   return wasi.start(instance); // returns the exit code (0 on clean exit)
+}
+
+function explain(err) {
+  if (err instanceof RangeError && /call stack/i.test(err.message)) {
+    return 'Stack overflow: the program called itself deeper than this browser allows. '
+      + 'Check that the recursion ends, or make the recursive call the last thing the function does.';
+  }
+  return String(err);
 }
 
 self.onmessage = async (e) => {
@@ -131,7 +140,7 @@ self.onmessage = async (e) => {
             runMs: performance.now() - t1,
           });
         } catch (err) {
-          post({ id, done: true, ok: false, phase: 'runtime', error: String(err), compileMs });
+          post({ id, done: true, ok: false, phase: 'runtime', error: explain(err), compileMs });
         }
         break;
       }

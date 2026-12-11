@@ -59,6 +59,7 @@ web/
 ├── app.js            # Controller: tabs, run, share, gallery, persistence
 ├── editor.js         # CodeMirror 6 setup + Almide StreamLanguage + diagnostics
 ├── worker.js         # Compile + WASI execution in a Worker (stdout streaming)
+├── locals.js         # Drops unused wasm locals so deep recursion fits the browser's stack
 ├── runner.js         # Main-thread RPC wrapper (timeout, cancel = respawn)
 ├── share.js          # URL-hash sharing (deflate-raw + base64url, no server)
 ├── ai.js             # BYOK AI generation + auto-repair loop (3 providers)
