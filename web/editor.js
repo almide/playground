@@ -3,7 +3,7 @@
 //
 // The Almide mode is a StreamLanguage port of the old character-scanner
 // highlighter — keyword/module sets match the real lexer (see the 2026-07
-// keyword audit commit). Tokyo-night-ish colors match the previous Shiki theme.
+// keyword audit commit). The colours are those of the code on almide.github.io.
 
 import { EditorState, Compartment, StateEffect } from '@codemirror/state';
 import {
@@ -217,17 +217,17 @@ const almide = StreamLanguage.define(almideMode);
 const plainText = [];
 
 const almideHighlight = HighlightStyle.define([
-  { tag: t.keyword, color: '#bb9af7', fontWeight: '500' },
-  { tag: t.string, color: '#9ece6a' },
-  { tag: t.comment, color: '#565f89', fontStyle: 'italic' },
-  { tag: t.number, color: '#ff9e64' },
-  { tag: t.typeName, color: '#2ac3de' },
-  { tag: t.standard(t.variableName), color: '#7aa2f7' },
-  { tag: t.namespace, color: '#e0af68' },
-  { tag: t.special(t.brace), color: '#89ddff', fontWeight: '600' },
-  { tag: t.function(t.variableName), color: '#7dcfff' },
-  { tag: t.variableName, color: '#c0caf5' },
-  { tag: t.operator, color: '#89ddff' },
+  { tag: t.keyword, color: '#7fd8e8', fontWeight: '500' },
+  { tag: t.string, color: '#7fe6b4' },
+  { tag: t.comment, color: '#8aa19c', fontStyle: 'italic' },
+  { tag: t.number, color: '#dfe9e6' },
+  { tag: t.typeName, color: '#bfe3e4' },
+  { tag: t.standard(t.variableName), color: '#dfe9e6' },
+  { tag: t.namespace, color: '#dfe9e6' },
+  { tag: t.special(t.brace), color: '#a9bdb8', fontWeight: '600' },
+  { tag: t.function(t.variableName), color: '#dfe9e6' },
+  { tag: t.variableName, color: '#dfe9e6' },
+  { tag: t.operator, color: '#a9bdb8' },
 ]);
 
 const almideTheme = EditorView.theme(
@@ -239,7 +239,7 @@ const almideTheme = EditorView.theme(
       fontSize: '13px',
     },
     '.cm-scroller': {
-      fontFamily: "'JetBrains Mono', 'SF Mono', monospace",
+      fontFamily: "var(--mono)",
       lineHeight: '1.7',
     },
     '.cm-content': { caretColor: 'var(--accent-light)', padding: '14px 0' },
@@ -269,7 +269,7 @@ const almideTheme = EditorView.theme(
       backgroundColor: 'var(--bg-elevated)',
       border: '1px solid var(--border-subtle)',
       color: 'var(--text-secondary)',
-      fontFamily: "'JetBrains Mono', monospace",
+      fontFamily: "var(--mono)",
       fontSize: '12px',
       maxWidth: '560px',
     },

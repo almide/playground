@@ -13,15 +13,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b1420">
+<meta name="theme-color" content="#07495a">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://esm.sh">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script type="importmap">
 {
   "imports": {
@@ -42,152 +40,54 @@
 }
 </script>
 <style>
+@font-face { font-family: "Geist"; src: url("/fonts/geist.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("/fonts/geist-mono.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 :root {
-  /* Brand palette (ALMIDE Brand Guideline v2): the grounds are the navy of the dark
-     GitHub cover, the accents the shell's teal layers — Shell 01 #14A2A2 through
-     Shell 05 #096578 — and the chrome the ALMIDE Navy #1F3A5F. */
-  --bg-deep: #0b1420;
-  --bg-surface: #101b29;
-  --bg-elevated: #152233;
-  --bg-subtle: #1a2a3d;
-  --border: #22344a;
-  --border-subtle: #2b4058;
-  --text: #f4f7f8;
-  --text-secondary: #a3b3c2;
-  --text-muted: #6b7f93;
-  --accent: #0e7e86;
-  --accent-light: #14a2a2;
-  --accent-strong: #096578;
-  --accent-glow: rgba(20, 162, 162, 0.2);
-  /* On a navy ground a control lifts toward Shell 01 under the pointer and sinks to
-     Shell 05 when pressed — darkening on hover reads as no change, the button just
-     loses contrast with the page. */
-  --accent-hover: var(--accent-light);
-  --accent-press: var(--accent-strong);
-  --navy: #1f3a5f;
-  --navy-hover: #28496f;
-  --navy-press: #172d4a;
-  --error-hover: #e3646f;
-  --error-press: #b83e4c;
-  --success: #2d6a4f;
-  --success-text: #95d5b2;
-  --error: #d94f5e;
-  --error-text: #f0a0a8;
-  --warn-text: #e0b060;
-  --mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
-  --sans: 'Inter', system-ui, -apple-system, sans-serif;
+  /* The colours and the two typefaces of almide.github.io, where this page lives. */
+  --flood: #07495a; --flood-ink: #f2fbfb; --flood-muted: #b4d6db; --flood-line: #2f7586;
+  --bg-deep: #0b1211; --bg-surface: #101a19; --bg-elevated: #162321; --bg-subtle: #1a2927;
+  --border: #1f2e2c; --border-subtle: #2c403d;
+  --text: #dfe9e6; --text-secondary: #b9c9c4; --text-muted: #8aa19c;
+  --accent: #7cc5c8; --accent-light: #7fd8e8; --accent-strong: #5fb0b5; --accent-ink: #06262d;
+  --accent-hover: #bfe3e4; --accent-press: var(--accent-strong);
+  --error: #ff9c88; --error-hover: #ffb5a6; --error-press: #e07f6c; --error-text: #ff9c88;
+  --success: #1a7d4f; --success-text: #7fe6b4; --warn-text: #e8c07a;
+  --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: var(--sans); background: var(--bg-deep); color: var(--text); height: 100vh; display: flex; flex-direction: column; }
-::selection { background: var(--accent); color: #fff; }
+::selection { background: var(--accent); color: var(--accent-ink); }
 
-header {
-  padding: 14px 24px;
-  background: #f7fafa;
-  border-bottom: 1px solid var(--border);
-  display: flex; align-items: center; gap: 20px;
-}
-header .logo { display: flex; align-items: center; gap: 10px; }
-header h1 {
-  font-size: 17px; font-weight: 600; color: #2b2b2b;
-  letter-spacing: 0.04em;
-}
-/* Shown as delivered: the brand guideline forbids recolouring the shell. */
-header .mark {
-  width: 28px; height: 28px;
-  display: block;
-}
-header .subtitle {
-  font-size: 12px; color: #5a6b7d;
-  letter-spacing: 0.02em;
-}
-.actions { display: flex; gap: 8px; position: relative; }
+header { display: flex; align-items: center; gap: clamp(16px, 3vw, 36px); min-height: 64px; padding: 10px 24px; background: var(--flood); color: var(--flood-ink); }
+header a { display: inline-flex; align-items: center; min-height: 44px; color: var(--flood-muted); font-size: 16px; text-decoration: none; }
+header a:hover, header a[aria-current] { color: var(--flood-ink); }
+header a[aria-current] { font-weight: 600; }
+header h1 { font: inherit; }
+header .logo { gap: 10px; color: var(--flood-ink); font-size: 20px; font-weight: 600; letter-spacing: -.03em; }
+header .mark { width: 30px; height: 30px; display: block; }
+header nav { display: flex; gap: clamp(14px, 2.4vw, 28px); }
+.gh-star-count { margin-left: 7px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.actions { display: flex; gap: 8px; margin-left: auto; position: relative; }
 
 button {
-  padding: 7px 18px;
-  border-radius: 6px;
-  border: 1px solid #2b4f7a;
-  background: var(--navy);
-  color: #e8eef3;
-  cursor: pointer; font-size: 12px; font-weight: 500;
-  font-family: var(--sans);
-  transition: all 0.2s ease;
-  letter-spacing: 0.02em;
+  padding: 8px 16px; border-radius: 6px; border: 1.5px solid var(--flood-line);
+  background: transparent; color: var(--flood-ink); cursor: pointer;
+  font: 600 14px/1.4 var(--sans); transition: background .15s, border-color .15s, color .15s;
 }
-button:hover {
-  background: var(--navy-hover);
-  color: #fff;
-  border-color: #3c6391;
-}
-button:disabled { opacity: 0.4; cursor: not-allowed; }
-/* A click is shorter than the 0.2s ease, so the press state would never fully show. */
-button:active { transform: scale(0.98); transition-duration: 0.05s; }
-/* Only the unclassed navy buttons; classed ones (tabs, menu items) own their grounds. */
-button:not([class]):active { background: var(--navy-press); }
-button.primary, button.fix-btn {
-  background: var(--accent);
-  border-color: var(--accent-light);
-  color: #fff;
-}
-button.primary:hover:not(:disabled), button.fix-btn:hover:not(:disabled) {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
-  box-shadow: 0 0 20px var(--accent-glow);
-}
-button.primary:active:not(:disabled), button.fix-btn:active:not(:disabled) {
-  background: var(--accent-press);
-  border-color: var(--accent);
-  box-shadow: none;
-}
-/* Stop keeps its red through hover and press instead of falling back to teal. */
-button.primary.running { background: var(--error); border-color: var(--error); }
-button.primary.running:hover:not(:disabled) {
-  background: var(--error-hover);
-  border-color: var(--error-hover);
-  box-shadow: 0 0 20px rgba(217, 79, 94, 0.25);
-}
-button.primary.running:active:not(:disabled) {
-  background: var(--error-press);
-  border-color: var(--error-press);
-  box-shadow: none;
-}
-button.ai {
-  background: var(--bg-elevated);
-  border-color: var(--accent);
-  color: var(--accent-light);
-}
-button.ai:hover:not(:disabled) {
-  background: var(--accent);
-  border-color: var(--accent-light);
-  color: #fff;
-  box-shadow: 0 0 20px var(--accent-glow);
-}
-button.ai:active:not(:disabled) {
-  background: var(--accent-press);
-  box-shadow: none;
-}
-.gh-link {
-  margin-left: auto;
-  display: flex; align-items: center; gap: 7px;
-  padding: 7px 14px;
-  border-radius: 6px;
-  border: 1px solid #2b4f7a;
-  background: var(--navy);
-  color: #e8eef3;
-  font-size: 12px; font-weight: 500; font-family: var(--sans);
-  letter-spacing: 0.02em;
-  text-decoration: none;
-  transition: all 0.2s ease;
-}
-.gh-link:hover { border-color: var(--accent); color: #fff; }
-.gh-star-count {
-  padding: 1px 7px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.14);
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
-}
+button:hover { background: var(--flood-ink); border-color: var(--flood-ink); color: var(--flood); }
+button:focus-visible, a:focus-visible { outline: 2px solid var(--accent-light); outline-offset: 3px; }
+button:disabled { opacity: .4; cursor: not-allowed; }
+button.primary, button.fix-btn { background: var(--flood-ink); border-color: var(--flood-ink); color: var(--accent-ink); }
+button.primary:hover:not(:disabled), button.fix-btn:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--accent-ink); }
+button.primary:active:not(:disabled), button.fix-btn:active:not(:disabled) { background: var(--accent-press); border-color: var(--accent-press); }
+button.primary.running { background: var(--error); border-color: var(--error); color: #0b1211; }
+button.primary.running:hover:not(:disabled) { background: var(--error-hover); border-color: var(--error-hover); }
+button.primary.running:active:not(:disabled) { background: var(--error-press); border-color: var(--error-press); }
+button.ai { background: transparent; border-color: var(--accent); color: var(--accent); }
+button.ai:hover:not(:disabled) { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+button.ai:active:not(:disabled) { background: var(--accent-press); }
 
 /* Examples dropdown */
 .examples-menu {
@@ -208,8 +108,6 @@ button.ai:active:not(:disabled) {
   padding: 8px 10px 4px;
   font-size: 10px;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   color: var(--text-muted);
 }
 .menu-item {
@@ -238,7 +136,7 @@ button.ai:active:not(:disabled) {
 .panel-header {
   padding: 6px 12px;
   background: var(--bg-surface);
-  font-size: 11px; font-weight: 500;
+  font-size: 13px; font-weight: 500;
   color: var(--text-muted);
   display: flex; align-items: center; gap: 4px;
   border-bottom: 1px solid var(--border);
@@ -248,7 +146,6 @@ button.ai:active:not(:disabled) {
 .panel-header .tab {
   cursor: pointer; padding: 3px 10px; border-radius: 4px;
   transition: all 0.15s;
-  text-transform: uppercase; letter-spacing: 0.08em;
   white-space: nowrap;
 }
 .panel-header .tab.active {
@@ -265,7 +162,7 @@ button.ai:active:not(:disabled) {
   padding: 4px 10px;
   border-radius: 5px;
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: 13px;
   color: var(--text-muted);
   white-space: nowrap;
   transition: all 0.15s;
@@ -305,7 +202,7 @@ button.ai:active:not(:disabled) {
 .file-tab-add:hover { color: var(--accent-light); border-color: var(--accent); background: transparent; }
 .file-tab-rename {
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: 13px;
   background: var(--bg-deep);
   border: 1px solid var(--accent);
   border-radius: 4px;
@@ -382,7 +279,7 @@ button.ai:active:not(:disabled) {
   margin-left: auto;
 }
 .embed-bar a:hover { color: var(--accent-light); }
-.embed-bar button { padding: 4px 14px; font-size: 11px; }
+.embed-bar button.primary { padding: 4px 14px; font-size: 12px; background: var(--accent); border-color: var(--accent); }
 /* No AI in an embed, so no API-key notice; Run turning into Stop is the status. */
 body.embed header, body.embed .ai-bar, body.embed .mobile-bar, body.embed .status { display: none; }
 body.embed .panel-header { min-height: 30px; padding: 3px 10px; }
@@ -426,7 +323,7 @@ body.embed .output-area { flex: none; max-height: 320px; padding: 14px 20px; }
 }
 .ai-bar select:focus, .ai-bar input:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent-glow);
+  box-shadow: 0 0 0 1px var(--accent);
 }
 .ai-bar input[type="password"] { width: 180px; }
 .ai-bar input[type="text"] { flex: 1; }
@@ -444,7 +341,7 @@ body.embed .output-area { flex: none; max-height: 320px; padding: 14px 20px; }
 .repair-log .log-step.log-error { border-left-color: var(--error); }
 .repair-log .log-step.log-fix { border-left-color: var(--warn-text); }
 .repair-log .log-step.log-ok { border-left-color: var(--success); }
-.repair-log .log-step.log-fail { border-left-color: var(--error); background: #1e1418; }
+.repair-log .log-step.log-fail { border-left-color: var(--error); background: #221614; }
 .repair-log .log-label { font-weight: 500; margin-bottom: 4px; font-size: 11px; letter-spacing: 0.03em; }
 .repair-log .log-error .log-label { color: var(--error-text); }
 .repair-log .log-fix .log-label { color: var(--warn-text); }
@@ -480,18 +377,16 @@ body.embed .output-area { flex: none; max-height: 320px; padding: 14px 20px; }
   body { height: 100dvh; }
 
   header {
-    padding: 8px 12px;
-    gap: 8px;
+    padding: 6px 12px;
+    min-height: 56px;
+    gap: 14px;
   }
-  header h1 { font-size: 15px; }
-  header .subtitle { display: none; }
+  header nav a:not([href="/docs/"]) { display: none; }
   /* Zip export is a desktop errand, and Share's only feedback lives in
      the status bar, which is hidden here — the narrow header keeps
      Examples and the GitHub link. */
   #export-btn { display: none; }
   #share-btn { display: none; }
-  /* Breathing room between the icon and the Examples button. */
-  header .gh-link { margin-right: 8px; }
   .actions { gap: 6px; }
   .actions button { padding: 8px 12px; font-size: 12px; }
   /* Run lives in the thumb-reach bottom bar instead. */
@@ -589,7 +484,7 @@ body.embed .output-area { flex: none; max-height: 320px; padding: 14px 20px; }
     flex: 1;
     background: var(--accent);
     border-color: var(--accent);
-    color: #fff;
+    color: var(--accent-ink);
     font-weight: 600;
     font-size: 15px;
   }
@@ -626,16 +521,13 @@ body.embed .output-area { flex: none; max-height: 320px; padding: 14px 20px; }
 <body>
 
 <header>
-  <div class="logo">
-    <img class="mark" src="almide.svg" alt="">
-    <h1>Almide</h1>
-  </div>
-  <span class="subtitle">Playground</span>
-  <a href="https://github.com/almide/almide" target="_blank" rel="noopener" class="gh-link" title="Star almide/almide on GitHub">
-    <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-    <span>Star</span>
-    <span class="gh-star-count" id="gh-star-count" hidden></span>
-  </a>
+  <h1><a class="logo" href="/" translate="no"><img class="mark" src="almide-dark.svg" alt="">Almide</a></h1>
+  <nav aria-label="Almide">
+    <a href="/story/">Story</a>
+    <a href="/docs/">Docs</a>
+    <a href="/playground/" aria-current="page">Try it</a>
+    <a href="https://github.com/almide/almide" class="gh-link">GitHub<span class="gh-star-count" id="gh-star-count" hidden></span></a>
+  </nav>
   <div class="actions">
     <button id="examples-btn">Examples ▾</button>
     <div id="examples-menu" class="examples-menu" hidden></div>
