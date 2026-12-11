@@ -80,6 +80,20 @@ check(
   "CSP を head の中に差し込む(doctype の前ではない)",
 );
 
+const PART = `<h1>Title</h1>\n<p>A <strong>small</strong> part</p>\n<ul>\n<li>one</li>\n</ul>`;
+check((await render(PART)) === true, "断片(<h1> 始まり)も受け付ける");
+check(
+  (await probe(`const s = document.querySelector('#visual iframe').srcdoc;
+                return s.startsWith('<!doctype html>') && s.includes('<h1>Title</h1>') && /<head>.*Content-Security-Policy/s.test(s)`)) === true,
+  "断片を 1 枚の文書に包む",
+);
+for (const [text, label] of [
+  ["<b>bold</b> and more text", "タグで終わらない文"],
+  ["<3 this language", "タグでない <"],
+  ["<Order id=1>\n<Order id=2>", "HTML にない名前"],
+  ["a < b > c", "比較の記号"],
+]) check((await render(text)) === false, `${label}は文字のまま`);
+
 // 実際に描画されて、外部を取りに行かないこと
 await render(DOC);
 await new Promise((r) => setTimeout(r, 600));
@@ -91,7 +105,6 @@ check(
 
 console.log("\nHTML でないもの");
 check((await render(`hello`)) === false, "ただの文字列は Visual にしない");
-check((await render(`<div>x</div>`)) === false, "断片(<div>)は Visual にしない");
 
 await chrome.close();
 server?.kill();
