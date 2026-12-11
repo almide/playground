@@ -63,3 +63,22 @@ jobs:
 
       - name: Run fixtures and examples on every leg
         run: ALMIDE_BIN="$HOME/.local/almide-main/bin/almide" node tests/run.mjs
+
+  crate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - name: Cache cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            crate/target
+          key: check-${{ runner.os }}-cargo-${{ hashFiles('crate/Cargo.lock') }}
+      - name: Check the crate against almide main, as the deploy builds it
+        run: cd crate && cargo update almide && cargo check --lib --target wasm32-unknown-unknown
