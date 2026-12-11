@@ -450,6 +450,19 @@ function withVisualCsp(html) {
   return VISUAL_CSP + html;
 }
 
+const HTML_PAGE = /^(<!--[\s\S]*?-->\s*)*<(!doctype html|html)[\s>]/i;
+const HTML_PART = /^(<!--[\s\S]*?-->\s*)*<(a|abbr|article|aside|b|blockquote|body|br|button|center|code|dd|del|details|div|dl|dt|em|fieldset|figcaption|figure|footer|form|h[1-6]|head|header|hr|i|img|input|ins|kbd|label|li|link|main|mark|meta|nav|ol|p|pre|q|ruby|s|samp|section|small|span|strong|style|sub|summary|sup|table|time|title|u|ul|var|wbr)(\s[^<>]*)?\/?>/i;
+const PART_STYLE =
+  '<style>body{margin:24px;color:#0c1413;background:#fff;font:16px/1.6 system-ui,sans-serif;overflow-wrap:anywhere}' +
+  'h1,h2,h3,h4{line-height:1.25}pre{overflow:auto;padding:12px;background:#f4f6f4}code,pre{font-family:ui-monospace,monospace;font-size:.92em}' +
+  'table{border-collapse:collapse}td,th{padding:6px 12px;border:1px solid #c2cbc6}img{max-width:100%}blockquote{margin-inline:0;padding-left:16px;border-left:3px solid #c2cbc6}</style>';
+
+function htmlDocument(text) {
+  if (HTML_PAGE.test(text)) return text;
+  if (!HTML_PART.test(text) || !text.endsWith('>')) return null;
+  return '<!doctype html><html><head><meta charset="utf-8">' + PART_STYLE + '</head><body>' + text + '</body></html>';
+}
+
 let visualBlobUrl = null;
 
 /** Returns true when stdout rendered as an image (and fills the Visual tab). */
@@ -470,7 +483,8 @@ function renderVisual(stdout) {
     visualEl.appendChild(img);
     return true;
   }
-  if (/^<!doctype html/i.test(text) || /^<html[\s>]/i.test(text)) {
+  const html = htmlDocument(text);
+  if (html !== null) {
     // Sandboxed iframe, no tokens: no scripts, no forms, no top-level navigation,
     // opaque origin. The injected CSP also blocks every network fetch, so a shared
     // program cannot phone home through an <img src> — this matches the SVG path,
@@ -479,7 +493,7 @@ function renderVisual(stdout) {
     const frame = document.createElement('iframe');
     frame.setAttribute('sandbox', '');
     frame.title = 'HTML output';
-    frame.srcdoc = withVisualCsp(text);
+    frame.srcdoc = withVisualCsp(html);
     visualEl.innerHTML = '';
     visualEl.appendChild(frame);
     return true;

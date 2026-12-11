@@ -64,6 +64,9 @@ jobs:
       - name: Run fixtures and examples on every leg
         run: ALMIDE_BIN="$HOME/.local/almide-main/bin/almide" node tests/run.mjs
 
+      - name: Run programs that call themselves thousands of times
+        run: ALMIDE_BIN="$HOME/.local/almide-main/bin/almide" node tests/depth.mjs
+
   crate:
     runs-on: ubuntu-latest
     steps:

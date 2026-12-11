@@ -1,9 +1,6 @@
-fn sum(xs: List[Float]) -> Float =
-  xs |> list.fold(0.0, (acc, x) => acc + x)
-
 fn mean(xs: List[Float]) -> Float =
   if list.is_empty(xs) then 0.0
-  else sum(xs) / float.from(list.len(xs))
+  else list.sum(xs) / float.from(list.len(xs))
 
 fn spread(xs: List[Float]) -> Float = {
   let lo = xs |> list.min ?? 0.0
