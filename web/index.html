@@ -60,15 +60,32 @@
 body { font-family: var(--sans); background: var(--bg-deep); color: var(--text); height: 100vh; display: flex; flex-direction: column; }
 ::selection { background: var(--accent); color: var(--accent-ink); }
 
-header { display: flex; align-items: center; gap: clamp(16px, 3vw, 36px); min-height: 64px; padding: 10px 24px; background: var(--flood); color: var(--flood-ink); }
-header a { display: inline-flex; align-items: center; min-height: 44px; color: var(--flood-muted); font-size: 16px; text-decoration: none; }
+header { display: flex; align-items: center; height: 64px; flex: none; padding: 0 24px; background: var(--flood); color: var(--flood-ink); }
+header a { display: inline-flex; align-items: center; min-height: 44px; color: var(--flood-muted); font-size: 16px; text-decoration: none; white-space: nowrap; }
+header { -webkit-font-smoothing: antialiased; }
 header a:hover, header a[aria-current] { color: var(--flood-ink); }
-header a[aria-current] { font-weight: 600; }
 header h1 { font: inherit; }
 header .logo { gap: 10px; color: var(--flood-ink); font-size: 20px; font-weight: 600; letter-spacing: -.03em; }
 header .mark { width: 30px; height: 30px; display: block; }
-header nav { display: flex; gap: clamp(14px, 2.4vw, 28px); }
-.gh-star-count { margin-left: 7px; font-size: 14px; font-variant-numeric: tabular-nums; }
+header .open { display: none; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: transparent; color: inherit; }
+.open path { fill: none; stroke: currentColor; stroke-width: 1.75; }
+header nav { position: static; display: flex; align-items: center; gap: clamp(14px, 2vw, 28px); margin: 0 0 0 clamp(16px, 2.8vw, 36px); padding: 0; border: 0; background: transparent; color: inherit; overflow: visible; }
+header nav a[aria-current] { text-decoration: underline 2px; text-underline-offset: 8px; }
+header .gh-link { color: var(--flood-ink); }
+.gh-button { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding-inline: 11px; border: 1px solid var(--flood-line); border-radius: 6px; font-size: 14px; font-weight: 500; line-height: 1; }
+.gh-button svg { fill: currentColor; }
+.gh-link:hover .gh-button { border-color: var(--flood-ink); }
+.gh-star-count { display: inline-flex; align-items: center; align-self: stretch; margin-right: -11px; padding-inline: 10px; border-left: 1px solid var(--flood-line); font-variant-numeric: tabular-nums; }
+.gh-star-count[hidden] { display: none; }
+#examples-btn { white-space: nowrap; }
+@media (max-width: 960px) { #export-btn { display: none; } }
+@media (max-width: 799px) {
+  header { padding: 0 18px; }
+  header .open { display: grid; }
+  header nav { position: fixed; inset: 60px auto auto 18px; flex-direction: column; align-items: stretch; gap: 0; min-width: 220px; margin: 0; padding: 10px 20px 14px; border: 1px solid var(--flood-line); border-radius: 8px; background: var(--flood); color: var(--flood-ink); }
+  header nav:not(:popover-open) { display: none; }
+}
+@media (max-width: 360px) { header { padding: 0 12px; } header .open { width: 36px; } }
 .actions { display: flex; gap: 8px; margin-left: auto; position: relative; }
 
 button {
@@ -77,6 +94,7 @@ button {
   font: 600 14px/1.4 var(--sans); transition: background .15s, border-color .15s, color .15s;
 }
 button:hover { background: var(--flood-ink); border-color: var(--flood-ink); color: var(--flood); }
+header .open:hover { background: transparent; color: var(--flood-ink); }
 button:focus-visible, a:focus-visible { outline: 2px solid var(--accent-light); outline-offset: 3px; }
 button:disabled { opacity: .4; cursor: not-allowed; }
 button.primary, button.fix-btn { background: var(--flood-ink); border-color: var(--flood-ink); color: var(--accent-ink); }
@@ -376,12 +394,6 @@ body.embed .output-area { flex: none; max-height: 320px; padding: 14px 20px; }
      bottom action bar behind the browser chrome. */
   body { height: 100dvh; }
 
-  header {
-    padding: 6px 12px;
-    min-height: 56px;
-    gap: 14px;
-  }
-  header nav a:not([href="/docs/"]) { display: none; }
   /* Zip export is a desktop errand, and Share's only feedback lives in
      the status bar, which is hidden here — the narrow header keeps
      Examples and the GitHub link. */
@@ -522,11 +534,12 @@ body.embed .output-area { flex: none; max-height: 320px; padding: 14px 20px; }
 
 <header>
   <h1><a class="logo" href="/" translate="no"><img class="mark" src="almide-dark.svg" alt="">Almide</a></h1>
-  <nav aria-label="Almide">
+  <button type="button" class="open" popovertarget="site-nav" aria-label="Main navigation"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg></button>
+  <nav aria-label="Main navigation" id="site-nav" popover>
     <a href="/story/">Story</a>
     <a href="/docs/">Docs</a>
-    <a href="/playground/" aria-current="page">Try it</a>
-    <a href="https://github.com/almide/almide" class="gh-link">GitHub<span class="gh-star-count" id="gh-star-count" hidden></span></a>
+    <a href="/playground/" aria-current="page">Playground</a>
+    <a href="https://github.com/almide/almide" class="gh-link" aria-label="Star almide/almide on GitHub"><span class="gh-button"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z" /></svg>Star<span class="gh-star-count" id="gh-star-count" hidden></span></span></a>
   </nav>
   <div class="actions">
     <button id="examples-btn">Examples ▾</button>
