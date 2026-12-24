@@ -6,7 +6,7 @@ import self.ppm
 let W = 300
 let H = 400
 
-effect fn walk(mut buf: Bytes, n: Int) -> Unit = {
+effect fn walk(mut buf: Buf, n: Int) -> Unit = {
   var x = 0.0
   var y = 0.0
   for _ in 0..<n {
@@ -16,7 +16,7 @@ effect fn walk(mut buf: Bytes, n: Int) -> Unit = {
     if px >= 0 and px < W and py >= 0 and py < H then {
       let j = py * W + px
       let c = bytes.get(buf, j) ?? 0
-      if c < 255 then bytes.put_u8(buf, j, c + 1)
+      if c < 255 then bytes.put_int(buf, j, c + 1, U8)
     }
     x = p.0
     y = p.1
@@ -24,7 +24,7 @@ effect fn walk(mut buf: Bytes, n: Int) -> Unit = {
 }
 
 effect fn main() -> Unit = {
-  var buf = bytes.zeros(W * H)
+  var buf = bytes.buf(W * H)
   walk(buf, 500000)!
-  ppm.emit(buf, W, H)
+  ppm.emit(bytes.freeze(buf), W, H)
 }
